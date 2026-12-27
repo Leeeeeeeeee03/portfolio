@@ -1,7 +1,7 @@
 (() => {
   const rows = [...document.querySelectorAll('.work-index .entry')]
   const galleries = [
-    ['images/a2.webp','images/a6.webp','images/a5.webp'],
+    ['images/design-cover.webp','images/a6.webp','images/a5.webp'],
     ['images/h31.webp','images/h32.webp','images/h33.webp'],
     ['images/r562197.webp','images/r485983.webp'],
     ['images/experience-03.png']

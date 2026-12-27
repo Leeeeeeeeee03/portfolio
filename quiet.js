@@ -26,8 +26,6 @@
    ],{duration:510,delay:i*17,easing:'ease-out'})
   })
  })
- const ring=document.createElement('div')
- ring.className='ring';ring.setAttribute('aria-hidden','true');document.body.append(ring)
  const cards=many('.slot')
  function pull(x,y){
   cards.forEach(c=>{
@@ -38,14 +36,10 @@
   })
  }
  function clear(){
-  document.body.classList.remove('pointing')
   pull(-10000,-10000)
  }
  document.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||e.target.closest('video,dialog,input,details p')||e.clientX>=document.documentElement.clientWidth)return clear()
-  ring.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'
-  ring.classList.toggle('over',!!e.target.closest('a,button,summary,.wordmark'))
-  document.body.classList.add('pointing')
   pull(e.clientX,e.clientY)
  })
  document.addEventListener('pointerleave',clear)
