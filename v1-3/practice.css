@@ -1,0 +1,35 @@
+.courses,.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+.courses .tile{min-width:0}
+.courses .tile strong{font-size:clamp(21px,2.35vw,41px)}
+.courses .tile img,.reel{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain}
+.reel{position:relative;overflow:hidden}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .2s}
+.reel video.playing{opacity:1}
+.reel small{position:absolute;bottom:14px;left:14px;color:white;background:#090909bf;padding:7px 10px;font:11px monospace;letter-spacing:.1em}
+.runway{display:block;width:100%;aspect-ratio:16/9;background:#101010}
+.frame-label,.chapters{display:flex;align-items:center;gap:2vw}
+.frame-label{justify-content:space-between;margin-bottom:18px;font:clamp(25px,3vw,48px) Georgia}
+.frame-label em,.chapters button{font:13px monospace;color:#ccc}
+.chapters{padding:12px 0;flex-wrap:wrap}
+.chapters button{padding:12px 0;border:0;background:none}
+.chapters button:hover,.chapters button:focus-visible{color:white;text-decoration:underline;text-underline-offset:5px}
+.looks{gap:1vw}
+.looks img{display:block;width:100%;background:#141415;aspect-ratio:3/4;object-fit:contain}
+.looks a:first-child img{object-fit:cover}
+@media(max-width:760px){
+ .courses{grid-template-columns:1fr;gap:58px}
+ .page-design .courses .tile:nth-child(2){margin-top:0}
+ .courses .tile strong{font-size:30px}
+ .looks{grid-template-columns:1fr 1fr;gap:8px}
+ .looks a:first-child{grid-column:1/-1}
+ .looks a:first-child img{aspect-ratio:1}
+ .chapters{justify-content:space-between}
+ .chapters button,.frame-label em{font-size:11px}
+}
+.page-design article{padding-top:max(90px,11vh)}
+.page-design .intro{margin:3vh 0}
+.page-design .lead{margin:0 0 4vh}
+.page-design .courses .tile:nth-child(2){margin-top:0}
+.courses .tile:first-child img{object-fit:cover;object-position:48% center}
+.looks img[src$="c1.webp"]{object-position:25% center}

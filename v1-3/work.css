@@ -1,0 +1,29 @@
+.work-index .entry,.work-index .folio{position:relative;border-bottom:0}
+.work-index .entry{transition:opacity .34s,color .3s; background:none}
+.work-index .entry:is(:hover,:focus-visible){padding:24px 0;color:#fff}
+.work-index .entry:after,.work-index .folio:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#393939;transform-origin:left;transition:background .35s}
+.work-index .entry:is(:hover,:focus-visible):after{background:#c8b8a7}
+.work-index .entry strong{justify-self:start;transform-origin:left 80%;transition:transform .46s cubic-bezier(.22,1,.36,1),letter-spacing .45s}
+.work-index .entry i{justify-self:end;transition:transform .42s}
+.work-index .entry:focus-visible{outline:1px solid #c8b8a7;outline-offset:3px}
+.work-index .entry.active strong{transform:translateX(.5vw) skewX(-12deg);letter-spacing:-.012em}
+.work-index .entry.active i{transform:rotate(45deg);color:#e7c9ad}
+.work-index:has(.active) .entry:not(.active){opacity:.47}
+.work-index .folio{--lag:0ms}
+.work-index .entry:nth-of-type(1){--lag:180ms}
+.work-index .entry:nth-of-type(2){--lag:320ms}
+.work-index .entry:nth-of-type(3){--lag:460ms}
+.work-index .entry:nth-of-type(4){--lag:600ms}
+@media(prefers-reduced-motion:no-preference){
+ .work-index :is(.entry,.folio){animation:row-in .56s cubic-bezier(.22,1,.36,1) var(--lag) backwards}
+ .work-index :is(.entry,.folio):after{animation:draw-line .72s cubic-bezier(.22,1,.36,1) var(--lag) backwards}
+}
+@keyframes row-in{from{opacity:0;translate:0 16px}}
+@keyframes draw-line{from{transform:scaleX(0)}}
+.work-shot{position:fixed;top:0;left:0;width:clamp(152px,16vw,264px);height:min(40vh,clamp(190px,21vw,346px));pointer-events:none;z-index:6;opacity:0;transition:opacity .22s;transform-origin:center;will-change:transform}
+.work-shot.on{opacity:1}
+.work-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;box-shadow:0 16px 40px #0004}
+.work-shot img.shown{opacity:1}
+.work-shot.opening img{transition:none;box-shadow:none}
+@media(max-width:760px){.work-index .entry:is(:hover,:focus-visible){padding:22px 0}}
+@media(prefers-reduced-motion:reduce){.work-index *{transition:none!important}}

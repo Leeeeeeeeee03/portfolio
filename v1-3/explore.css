@@ -1,0 +1,55 @@
+.project-art{position:relative;overflow:hidden;isolation:isolate}
+.project-art::after{
+ content:"";position:absolute;inset:8px;pointer-events:none;
+ border:1.5px solid #eee;filter:drop-shadow(0 1px 1px #0009);
+ mask:linear-gradient(black,black) left top,linear-gradient(black,black) right top,
+      linear-gradient(black,black) left bottom,linear-gradient(black,black) right bottom;
+ mask-repeat:no-repeat;mask-size:12px 12px;transition:mask-size .38s ease
+}
+.tile .project-art img,.project-art video{transition:opacity .24s,transform .48s ease;animation:none}
+.tile:hover .project-art img{opacity:1}
+.view-tag{
+ position:absolute;right:16px;bottom:16px;display:flex;gap:0;align-items:center;
+ font:12px/1.2 monospace;letter-spacing:.075em;color:white;background:#090909db;
+ border:1px solid #ffffff90;padding:9px 12px;white-space:pre
+}
+.view-tag span{overflow:hidden;max-width:0;transition:max-width .36s ease}
+.tile strong{position:relative;display:inline-block;transition:transform .34s ease}
+.tile strong i{display:inline-block;font-style:normal;transition:transform .34s ease}
+.tile strong:after{
+ content:"";position:absolute;inset:auto 0 -5px;height:1px;background:currentColor;
+ transform-origin:left;transform:scaleX(0);transition:transform .36s ease
+}
+.tile:is(:hover,:focus-visible){color:inherit}
+.tile:is(:hover,:focus-visible) .project-art:after{mask-size:35px 35px}
+.tile:is(:hover,:focus-visible) .view-tag span{max-width:10ch}
+.tile:is(:hover,:focus-visible) strong:after{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+ .tile:is(:hover,:focus-visible) .project-art :is(img,video){transform:scale(1.035)}
+ .tile:is(:hover,:focus-visible) strong{transform:translateX(5px)}
+ .tile:is(:hover,:focus-visible) strong i{transform:translate(3px,-3px) rotate(8deg)}
+}
+.page-research summary{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:18px 14px;background:#ffffff05;transition:background .3s,color .3s
+}
+.page-research summary::-webkit-details-marker{display:none}
+.page-research details>summary:before{content:none}
+.page-research summary:after{
+ content:"";width:16px;height:16px;flex:none;
+ background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+ linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
+ transition:background-size .32s,transform .32s
+}
+.page-research details[open]>summary:after{background-size:100% 1px,1px 0;transform:rotate(180deg)}
+.page-research summary:is(:hover,:focus-visible),.page-research details[open]>summary{background:#ffffff10;color:white}
+.page-research .source,.page-retail .context a{
+ display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff65;
+ padding:12px 16px;margin:12px 0 20px;color:#eee;transition:background .3s,color .3s
+}
+.page-research .source:is(:hover,:focus-visible),.page-retail .context a:is(:hover,:focus-visible){background:#eee;color:#111}
+.archive :is(.tile,.source,summary,.context a):focus-visible{outline:2px solid white;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .archive .enter-item{animation:enter-item .46s ease-out var(--delay,0s) backwards}
+ @keyframes enter-item{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+}
